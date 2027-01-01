@@ -52,10 +52,10 @@ function [t, info] = automatio_table (question, columns, varargin)
     values = reply.rows(:, k);
     empty = cellfun (@isempty, values);
     if (! all (empty) && all (cellfun (@isnumeric, values) | empty))
-      values(empty) = NaN;
+      values(empty) = {NaN};
       t.(fields{k}) = double (vertcat (values{:}));
     else
-      values(empty) = "";
+      values(empty) = {""};
       number = ! cellfun (@ischar, values);
       values(number) = cellfun (@(v) num2str (v, 15), values(number), "UniformOutput", false);
       t.(fields{k}) = values;
