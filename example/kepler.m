@@ -8,9 +8,11 @@ y = t.year_in_Earth_years;
 p = polyfit (log (d), log (y), 1);
 printf ("year = distance ^ %.3f\n", p(1));
 
-loglog (d, d .^ p(1), "-", d, y, "o", "markerfacecolor", "b", "markersize", 7);
-text (d * 1.15, y * 0.85, t.planet);
-xlim ([0.3, 80]);
+loglog (d, d .^ p(1), "-k", d, y, "o", "markerfacecolor", [0.1 0.5 0.6], "markeredgecolor", "none", "markersize", 9);
+text (d * 1.15, y * 0.8, t.planet);
+xlim ([0.3, 120]);
+grid on
+
 xlabel ("distance from the Sun in AU");
 ylabel ("year in Earth years");
-title (sprintf ("year = distance \\^ %.3f", p(1)));
+title (sprintf ("year = distance^{%.3f}", p(1)));

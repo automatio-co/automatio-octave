@@ -4,7 +4,6 @@ permissions: { contents: read }
 jobs:
   octave:
     runs-on: ubuntu-latest
-    continue-on-error: true
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -26,7 +25,28 @@ jobs:
           cat automatio-answers.json; head -3 ../test/sent.jsonl; tail -3 ../test/stand_in.log; exit $code
       - name: The example
         run: |
-          cd example && export HOME=$GITHUB_WORKSPACE/work && octave-cli --eval "graphics_toolkit ('gnuplot'); figure ('visible', 'off'); kepler; print ('-dpngcairo', '-r110', '-S720,480', '../dist/kepler.png')" && git diff --exit-code .
+          cd example && export HOME=$GITHUB_WORKSPACE/work && octave-cli --eval "graphics_toolkit ('gnuplot'); figure ('visible', 'off'); kepler; print ('-dpngcairo', '-r110', '-S720,480', '../dist/kepler.png')" && grep -c question automatio-answers.json | grep -x 1
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.version }}", path: "dist/*.*" }
+  elsewhere:
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, macos-latest] }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Octave
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then brew install octave > brew.txt 2>&1 || tail brew.txt
+          else choco install octave.portable -y --no-progress | tail -5; dirname "$(find /c/ProgramData/chocolatey/lib/octave* -name octave-cli.exe | head -1)" >> "$GITHUB_PATH"; fi
+      - run: octave-cli --version | head -1; bash build.sh
+      - name: Work it
+        run: |
+          (cd test && PYTHONUTF8=1 $(command -v python3 || command -v python) stand_in.py > stand_in.log 2>&1 &)
+          mkdir work && cd work
+          octave-cli --eval "pkg install ../dist/automatio-1.0.0.tar.gz"
+          AUTOMATIO_URL=http://127.0.0.1:9000 octave-cli ../test/live.m
