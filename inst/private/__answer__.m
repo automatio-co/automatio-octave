@@ -57,7 +57,7 @@ function [reply, info] = __answer__ (caller, question, columns, varargin)
     error ("%s: no more new questions until Octave is closed, see automatio_limit", caller);
   endif
   key = getenv ("AUTOMATIO_API_KEY");
-  keyfile = fullfile (get_home_dir (), "automatio-key.txt");
+  keyfile = fullfile (get_home_directory (), "automatio-key.txt");
   if (isempty (key) && exist (keyfile, "file"))
     key = fileread (keyfile);
   endif
