@@ -63,7 +63,7 @@ fid = fopen ("broken.json", "w"); fputs (fid, "[{\"question\": oops"); fclose (f
 check ("a broken file is not written over", ! isempty (strfind (message_of (@() automatio_ask ("LONELY", "file", "broken.json")), "cannot be read")));
 setenv ("AUTOMATIO_URL", "http://127.0.0.1:9001");
 m = message_of (@() automatio_ask ("NOBODY")); disp (m)
-check ("no server", ! isempty (strfind (m, "no answer from automatio.ai")));
+check ("no server", ! isempty (strfind (m, "no connection to automatio.ai")));
 setenv ("AUTOMATIO_URL", "");
 m = message_of (@() automatio_ask ("REAL")); disp (m)
 check ("the real server refuses a wrong key", strcmp (m, "automatio_ask: the API key was refused"));

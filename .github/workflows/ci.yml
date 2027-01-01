@@ -12,6 +12,7 @@ jobs:
     container: gnuoctave/octave:${{ matrix.version }}
     steps:
       - uses: actions/checkout@v4
+      - run: command -v curl || (apt-get update -qq && apt-get install -qq -y curl)
       - run: bash build.sh && ls -la dist
       - name: Install, its own tests, and the help texts
         run: |
