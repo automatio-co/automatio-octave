@@ -51,7 +51,7 @@ take the options `"again", true` to ask once more and `"file", name` for another
 The question and the names of the columns go to automatio.ai, nothing else. The key goes to `curl` through a pipe, not on
 the command line.
 
-Tested with Octave 7.1, 9.4 and 11.1 on Linux. Not tested on Windows and macOS.
+Tested with Octave 7.1, 9.4 and 11.1 on Linux, 9.2 on Windows, and the one of Homebrew on macOS.
 
 This package is made by Automatio, the company behind automatio.ai, and it was written with the help of an AI coding tool.
 Questions and problems: [issues](https://github.com/automatio-co/automatio-octave/issues) or support@automatio.ai.
