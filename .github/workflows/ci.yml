@@ -1,0 +1,28 @@
+name: CI
+on: { push: { branches: [main], paths-ignore: ["docs/**"] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  octave:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { version: ["7.1.0", "9.4.0", "11.1.0"] }
+    container: gnuoctave/octave:${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh && ls -la dist
+      - name: Install, its own tests, and the help texts
+        run: |
+          octave-cli --eval "pkg install dist/automatio-1.0.0.tar.gz; pkg load automatio; pkg describe -verbose automatio; n = 0; for f = {'automatio_ask', 'automatio_table', 'automatio_limit'}, [a, b] = test (f{1}, 'verbose'); n += b - a; [~, fmt] = get_help_text (f{1}); assert (fmt, 'texinfo'); help (f{1}); endfor, exit (n)"
+      - name: Work it
+        run: |
+          (cd test && python3 stand_in.py > stand_in.log 2>&1 &)
+          mkdir work && cd work && export HOME=$PWD && mkdir -p share
+          octave-cli --eval "pkg install ../dist/automatio-1.0.0.tar.gz"
+          AUTOMATIO_URL=http://127.0.0.1:9000 octave-cli ../test/live.m; code=$?
+          cat automatio-answers.json; head -3 ../test/sent.jsonl; tail -3 ../test/stand_in.log; exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.version }}", path: "dist/*.tar.gz" }

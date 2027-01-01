@@ -1,0 +1,12 @@
+Name: automatio
+Version: 1.0.0
+Date: 2027-01-01
+Author: Automatio <support@automatio.ai>
+Maintainer: Automatio <support@automatio.ai>
+Title: Values from the web
+Description: Asks a question on the web and returns text, or a struct with one vector for each column you name. A large language model at automatio.ai searches the web and answers, with the addresses of its sources. Each answer is kept in a file, so a script gives the same result the next time. Needs an API key from automatio.ai.
+Categories: Data
+Depends: octave (>= 7.1.0)
+License: GPLv3+
+Url: https://github.com/automatio-co/automatio-octave
+Repository: https://github.com/automatio-co/automatio-octave.git
