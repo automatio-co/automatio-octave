@@ -35,6 +35,7 @@ check ("from the file at no cost", strcmp (text, cafe) && info.credits == 0 && n
 columns = {"river", "length in km", "a rank"};
 for k = 1:2
   [t, info] = automatio_table ("Rivers", columns);
+  if (k == 1) disp (t), disp (double (t.river{end})), endif
   check ("a table", isequal (fieldnames (t), {"river"; "length_in_km"; "a_rank"}) ...
          && isequal (t.river, {"Volga"; "Danube"; ""; "Caf\303\251"}) && isequal (t.length_in_km, [3530; 2850.5; 1870; -3]) ...
          && isequaln (t.a_rank, [1; NaN; 3; 4]) && info.credits == ifelse (k == 1, 57, 0));
