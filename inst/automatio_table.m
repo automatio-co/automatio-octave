@@ -50,8 +50,9 @@ function [t, info] = automatio_table (question, columns, varargin)
   t = struct ();
   for k = 1:numel (fields)
     values = reply.rows(:, k);
-    empty = cellfun (@isempty, values);
-    if (! all (empty) && all (cellfun (@isnumeric, values) | empty))
+    ## jsondecode makes [] of a null, or NaN, as the other values of the row are.
+    empty = cellfun (@(v) isempty (v) || (isnumeric (v) && isnan (v)), values);
+    if (all (cellfun (@isnumeric, values) | empty))
       values(empty) = {NaN};
       t.(fields{k}) = double (vertcat (values{:}));
     else

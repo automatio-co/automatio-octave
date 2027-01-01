@@ -1,0 +1,3 @@
+[
+{"question": "The eight planets of the Solar System, nearest to the Sun first", "columns": ["planet", "distance from the Sun in AU", "year in Earth years"], "asked": "2027-01-01", "credits": 33, "reply": "{\"rows\": [[\"Mercury\", 0.387, 0.241], [\"Venus\", 0.723, 0.615], [\"Earth\", 1.0, 1.0], [\"Mars\", 1.524, 1.881], [\"Jupiter\", 5.203, 11.86], [\"Saturn\", 9.537, 29.45], [\"Uranus\", 19.191, 84.02], [\"Neptune\", 30.069, 164.8]], \"sources\": [\"https://nssdc.gsfc.nasa.gov/planetary/factsheet/\", \"https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html\", \"https://science.nasa.gov/solar-system/planets/\"]}"}
+]

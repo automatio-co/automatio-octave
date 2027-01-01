@@ -10,6 +10,7 @@ ROWS = {
     "Rivers": [["Volga", 3530, 1], ["Danube", 2850.5, None], [None, 1870, 3], ["Caf\u00e9", -3, 4]],
     "NUMBERS": [[1, 2], [3, 4.5]],
     "GAPS": [[1, None], [3, 4]],
+    "UNKNOWN": [["x", None], ["y", None]],
     "ONE": [["Volga", 3530]],
     "SINGLE": [[7]],
     "WORDS": [["a", "b"], ["c", "d"]],

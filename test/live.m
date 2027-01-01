@@ -35,13 +35,13 @@ check ("from the file at no cost", strcmp (text, cafe) && info.credits == 0 && n
 columns = {"river", "length in km", "a rank"};
 for k = 1:2
   [t, info] = automatio_table ("Rivers", columns);
-  if (k == 1) disp (t), disp (double (t.river{end})), endif
   check ("a table", isequal (fieldnames (t), {"river"; "length_in_km"; "a_rank"}) ...
          && isequal (t.river, {"Volga"; "Danube"; ""; "Caf\303\251"}) && isequal (t.length_in_km, [3530; 2850.5; 1870; -3]) ...
          && isequaln (t.a_rank, [1; NaN; 3; 4]) && info.credits == ifelse (k == 1, 57, 0));
 endfor
 t = automatio_table ("NUMBERS", {"a", "b"});  check ("numbers only", isequal (t, struct ("a", [1;3], "b", [2;4.5])));
 t = automatio_table ("GAPS", {"a", "b"});     check ("numbers with a gap", isequaln (t, struct ("a", [1;3], "b", [NaN;4])));
+t = automatio_table ("UNKNOWN", {"a", "b"});  check ("a column without any value", isequal (t.a, {"x"; "y"}) && isequaln (t.b, [NaN; NaN]));
 t = automatio_table ("ONE", {"a", "b"});      check ("one row", isequal (t.a, {"Volga"}) && isequal (t.b, 3530));
 t = automatio_table ("SINGLE", "a");          check ("one value", isequal (t.a, 7));
 t = automatio_table ("WORDS", {"a", "a!"});   check ("words, and two names that become the same", isequal (struct2cell (t), {{"a";"c"}; {"b";"d"}}));
@@ -54,7 +54,7 @@ check ("a run that fails", strcmp (message_of (@() automatio_ask ("ENDS")), "aut
 
 [~, info] = automatio_ask ("LONELY", "again", true);
 n = numel (jsondecode (fileread ("automatio-answers.json")));
-check ("asked again and put in the same place", info.credits == 57 && n == 9); disp (n)
+check ("asked again and put in the same place", info.credits == 57 && n == 10); disp (n)
 automatio_ask ("LONELY", "file", "other.json"); check ("another file", exist ("other.json", "file") == 2);
 automatio_limit (0);
 check ("the limit", ! isempty (strfind (message_of (@() automatio_ask ("OVER")), "no more new questions")));

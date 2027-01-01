@@ -24,6 +24,9 @@ jobs:
           octave-cli --eval "pkg install ../dist/automatio-1.0.0.tar.gz"
           AUTOMATIO_URL=http://127.0.0.1:9000 octave-cli ../test/live.m; code=$?
           cat automatio-answers.json; head -3 ../test/sent.jsonl; tail -3 ../test/stand_in.log; exit $code
+      - name: The example
+        run: |
+          cd example && export HOME=$GITHUB_WORKSPACE/work && octave-cli --eval "graphics_toolkit ('gnuplot'); figure ('visible', 'off'); kepler; print ('-dpngcairo', '-r110', '-S720,480', '../dist/kepler.png')" && git diff --exit-code .
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "out-${{ matrix.version }}", path: "dist/*.tar.gz" }
+        with: { name: "out-${{ matrix.version }}", path: "dist/*.*" }
